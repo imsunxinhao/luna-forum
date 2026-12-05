@@ -48,3 +48,7 @@ export const CommentUpdateSchema = Type.Object({
 });
 
 export type CommentUpdate = Static<typeof CommentUpdateSchema>;
+
+export interface IdParams {
+    id: string
+}

@@ -15,7 +15,6 @@ const postPlugin: Plugin = {
         ctx.registerPriv('delete_all', ['superuser'])
         ctx.registerPriv('view_all', ['superuser'])
 
-        // 社区互动：评论
         ctx.registerPriv('comment_view', ['guest', 'default'])
         ctx.registerPriv('comment_create', ['default'])
         ctx.registerPriv('comment_edit_own', ['default'])
@@ -23,6 +22,8 @@ const postPlugin: Plugin = {
         ctx.registerPriv('comment_edit_all', ['superuser'])
         ctx.registerPriv('comment_delete_all', ['superuser'])
 
+        ctx.registerPriv('pin', ['superuser'])
+        ctx.registerPriv('unpin', ['superuser'])
         const server = ctx.kernel.getServer()
         setupPostRoutes(server, ctx.kernel)
     },

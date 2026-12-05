@@ -5,13 +5,12 @@
     "main": "dist/index.js",
     "type": "module",
     "scripts": {
-        "start": "tsx index.ts",
+        "start:production": "tsc index.ts",
         "build:backend": "tsc && tscp",
         "build:vercel": "yarn build && yarn install --prod && mkdir -p .vercel/output/functions/index.func && cp -rv dist/* .vercel/output/functions/index.func/ && cp -r node_modules .vercel/output/functions/index.func/node_modules && cp -r package.json .vercel/output/functions/index.func/package.json && cp vercel.opt.json .vercel/output/functions/index.func/.vc-config.json && cp vercel.cfg.json .vercel/output/config.json",
         "dev": "tsx watch index.ts",
         "lint": "eslint \"src/**/*.ts\"",
-        "build:frontend": "node plugins/frontend/build.mjs",
-        "build": "node plugins/frontend/build.mjs && tsc && tscp"
+        "build": "tsc && tscp"
     },
     "author": "Luna Dev Team",
     "license": "AGPL-3.0-or-later",
@@ -36,20 +35,11 @@
         "dompurify": "^3.4.14",
         "esbuild": "^0.28.2",
         "fastify": "^5.9.0",
-        "highlight.js": "^11.12.0",
-        "i18next": "^26.4.0",
-        "iconify-icon": "^3.0.2",
         "jsdom": "^30.0.1",
         "jsonwebtoken": "^9.0.3",
-        "katex": "^0.18.4",
         "lru-cache": "^11.5.2",
-        "marked": "^18.0.11",
-        "marked-katex-extension": "^5.1.12",
-        "monaco-editor": "^0.57.0",
         "mongodb": "^7.4.0",
-        "nodemailer": "^10.0.10",
         "nunjucks": "^3.2.4",
-        "twemoji": "^14.0.2",
         "yaml": "^2.9.0"
     },
     "devDependencies": {
